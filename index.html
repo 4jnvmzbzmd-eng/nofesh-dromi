@@ -36,13 +36,13 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .wrap{width:min(1180px,92%);margin-inline:auto}
 section{padding:110px 0}
-.label{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.28em;color:var(--gold);font-weight:500;margin-bottom:14px;direction:ltr;justify-content:flex-end}
+.label{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.28em;color:#8a6a33;font-weight:500;margin-bottom:14px;direction:ltr;justify-content:flex-end}
 .label::after{content:"";width:46px;height:1px;background:var(--gold);order:-1}
 h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4.4vw,52px);line-height:1.2;margin-bottom:22px}
 .lead{color:var(--muted);max-width:56ch}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:2px;font-weight:500;font-size:16px;letter-spacing:.02em;transition:.35s var(--ease);border:1px solid transparent}
-.btn-gold{background:var(--gold);color:#fff}
-.btn-gold:hover{background:#97753d;transform:translateY(-2px)}
+.btn-gold{background:#8a6a33;color:#fff}
+.btn-gold:hover{background:#6f5528;transform:translateY(-2px)}
 .btn-line{border-color:rgba(255,255,255,.7);color:#fff}
 .btn-line:hover{background:#fff;color:var(--ink)}
 .btn-dark{background:var(--ink);color:#fff}
@@ -98,7 +98,7 @@ nav a:hover::after{transform:scaleX(1)}
 .floor{margin-bottom:80px}.floor:last-child{margin-bottom:0}
 .info{border-top:1px solid var(--gold);padding-top:22px;align-self:start}
 .info.s2{grid-column:span 2;padding-inline-end:12%}
-.info .tag{font-size:12px;letter-spacing:.28em;color:var(--gold);font-weight:500;direction:ltr;text-align:right;margin-bottom:6px}
+.info .tag{font-size:12px;letter-spacing:.28em;color:#8a6a33;font-weight:500;direction:ltr;text-align:right;margin-bottom:6px}
 .info h3{font-family:var(--serif);font-size:34px;font-weight:500;margin-bottom:8px;line-height:1.2}
 .info p{color:var(--muted)}
 .card{position:relative;overflow:hidden}
@@ -161,6 +161,58 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{color:var(--gold);font-weight:500;font-size:15px}
 
+
+/* accessibility */
+.dark .label,.contact .label{color:var(--gold)}
+.skip{position:fixed;top:-70px;right:12px;background:#fff;color:#000;padding:10px 18px;z-index:200;font-weight:500;transition:top .2s}
+.skip:focus{top:10px}
+:focus-visible{outline:3px solid #8a6a33;outline-offset:3px}
+.dark :focus-visible,.contact :focus-visible,footer :focus-visible,.hero :focus-visible,.lb :focus-visible,header:not(.solid) :focus-visible{outline-color:#f0d9a4}
+.a11y-btn{position:fixed;left:16px;bottom:20px;z-index:70;width:52px;height:52px;border-radius:50%;background:#1f1c19;border:2px solid #fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.a11y-btn svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.a11y-panel{position:fixed;left:16px;bottom:84px;z-index:70;width:min(330px,calc(100vw - 32px));background:#fff;color:#1f1c19;border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:16px;display:none;font-size:15px;line-height:1.4}
+.a11y-panel.open{display:block}
+.a11y-title{font-weight:700;font-size:18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.a11y-title button{font-size:26px;line-height:1;width:36px;height:36px}
+.a11y-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.a11y-grid button{border:1px solid #bdb4a6;border-radius:6px;padding:10px 8px;font-size:14px;line-height:1.3;background:#f7f3ed;color:#1f1c19;min-height:48px}
+.a11y-grid button[aria-pressed=true]{background:#1f1c19;color:#fff;border-color:#1f1c19}
+.a11y-links-row{margin-top:12px;display:flex;justify-content:space-between;gap:8px}
+.a11y-links-row button{text-decoration:underline;font-size:14px;padding:6px 2px}
+dialog#st{border:0;border-radius:8px;width:min(640px,92vw);max-height:86vh;padding:0;color:#1f1c19;background:#fff;direction:rtl;overflow:auto}
+dialog#st::backdrop{background:rgba(15,12,10,.7)}
+.st-in{padding:30px 30px 26px;font-size:17px;line-height:1.75}
+.st-in h2{font-family:var(--serif);font-size:30px;margin-bottom:14px}
+.st-in h3{font-size:18px;margin:18px 0 4px;font-weight:500}
+.st-in p,.st-in li{color:#3d3832}
+.st-in ul{padding-inline-start:22px}
+.st-x{position:absolute;top:8px;left:8px;font-size:28px;width:44px;height:44px}
+.stlink{text-decoration:underline;font-size:inherit}
+html[data-fs="1"] main,html[data-fs="1"] footer{zoom:1.1}
+html[data-fs="2"] main,html[data-fs="2"] footer{zoom:1.25}
+html[data-fs="3"] main,html[data-fs="3"] footer{zoom:1.5}
+html.a11y-gray{filter:grayscale(1)}
+html.a11y-links a:not(.skip){text-decoration:underline!important;text-underline-offset:3px;background:#ffeb3b!important;color:#000!important;outline:1px solid #000}
+html.a11y-font body,html.a11y-font *:not(svg):not(path){font-family:Arial,Helvetica,sans-serif!important;letter-spacing:.02em}
+html.a11y-noanim *,html.a11y-noanim *::before,html.a11y-noanim *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a11y-noanim .js .rv,html.a11y-noanim.js .rv{opacity:1!important;transform:none!important}
+html.a11y-contrast body,html.a11y-contrast section,html.a11y-contrast .who,html.a11y-contrast .dark,html.a11y-contrast .contact,html.a11y-contrast footer,html.a11y-contrast header.solid,html.a11y-contrast nav{background:#000!important;color:#fff!important}
+html.a11y-contrast h1,html.a11y-contrast h2,html.a11y-contrast h3,html.a11y-contrast p,html.a11y-contrast li,html.a11y-contrast label,html.a11y-contrast .lead,html.a11y-contrast span{color:#fff!important}
+html.a11y-contrast .label,html.a11y-contrast .tag,html.a11y-contrast nav a,html.a11y-contrast .alt b{color:#ffd400!important}
+html.a11y-contrast .label::after{background:#ffd400}
+html.a11y-contrast .btn-gold,html.a11y-contrast .sticky a:first-child{background:#ffd400!important;color:#000!important}
+html.a11y-contrast .btn-line,html.a11y-contrast .btn-dark{border-color:#fff;background:#000;color:#fff}
+html.a11y-contrast .am,html.a11y-contrast .am div,html.a11y-contrast .chips span{background:#000!important;border-color:#fff}
+html.a11y-contrast .hero{color:#fff}
+html.a11y-contrast header .logo{color:#fff}
+html.a11y-contrast .info{border-top-color:#ffd400}
+html.a11y-contrast form input{color:#fff;border-bottom-color:#fff}
+html.a11y-contrast .a11y-panel,html.a11y-contrast .a11y-panel *{color:#1f1c19!important}
+html.a11y-contrast .a11y-grid button[aria-pressed=true]{color:#fff!important}
+html.a11y-contrast dialog#st{background:#000;color:#fff;border:2px solid #ffd400}
+html.a11y-contrast .st-in h2,html.a11y-contrast .st-in h3,html.a11y-contrast .st-in p,html.a11y-contrast .st-in li,html.a11y-contrast .st-x{color:#fff!important}
+html.a11y-contrast .stlink{color:#ffd400!important}
+@media (max-width:900px){.a11y-btn{bottom:74px}.a11y-panel{bottom:138px}}
 /* reveal */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
@@ -188,7 +240,7 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
   .sticky{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0 0;z-index:40;background:var(--ink)}
   .sticky a{padding:15px;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font-weight:500;font-size:16px}
   .sticky svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .sticky a:first-child{background:var(--gold)}
+  .sticky a:first-child{background:#8a6a33}
   footer{padding-bottom:80px}
 }
 @media (max-width:520px){.am{grid-template-columns:1fr}}
@@ -199,6 +251,7 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
 </style>
 </head>
 <body>
+<a class="skip" href="#about">דילוג לתוכן הראשי</a>
 
 <header id="hd">
   <div class="wrap bar">
@@ -384,10 +437,44 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
 
 <footer>
   <div class="wrap">
-    <div class="fbottom"><span>© 2026 נופש דרומי · חוויה של רוגע ושלווה בדרום</span><span>כל הזכויות שמורות</span></div>
+    <div class="fbottom"><span>© 2026 נופש דרומי · חוויה של רוגע ושלווה בדרום</span><span><button type="button" class="stlink st-open">הצהרת נגישות</button> · כל הזכויות שמורות</span></div>
   </div>
 </footer>
 
+<button class="a11y-btn" id="ab" type="button" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="ap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5M12 15l-3.5 6M12 15l3.5 6"/></svg></button>
+<div class="a11y-panel" id="ap" role="region" aria-label="תפריט נגישות">
+  <div class="a11y-title"><span>נגישות</span><button type="button" id="ac" aria-label="סגירת תפריט הנגישות">×</button></div>
+  <div class="a11y-grid">
+    <button type="button" data-a11y="fs-up">הגדלת טקסט</button>
+    <button type="button" data-a11y="fs-down">הקטנת טקסט</button>
+    <button type="button" data-a11y="contrast" aria-pressed="false">ניגודיות גבוהה</button>
+    <button type="button" data-a11y="gray" aria-pressed="false">גווני אפור</button>
+    <button type="button" data-a11y="links" aria-pressed="false">הדגשת קישורים</button>
+    <button type="button" data-a11y="font" aria-pressed="false">גופן קריא</button>
+    <button type="button" data-a11y="noanim" aria-pressed="false">עצירת אנימציות</button>
+    <button type="button" data-a11y="reset">איפוס</button>
+  </div>
+  <div class="a11y-links-row"><button type="button" class="st-open">הצהרת נגישות</button></div>
+</div>
+<dialog id="st" aria-labelledby="st-t">
+  <div class="st-in">
+    <button type="button" class="st-x" aria-label="סגירה">×</button>
+    <h2 id="st-t">הצהרת נגישות</h2>
+    <p>נופש דרומי רואה חשיבות בכך שכל אדם יוכל לגלוש באתר, כולל אנשים עם מוגבלות. אנחנו פועלים להתאים את האתר להוראות חוק שוויון זכויות לאנשים עם מוגבלות ולתקן הישראלי ת"י 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>
+    <h3>מה יש באתר</h3>
+    <ul>
+      <li>תפריט נגישות להגדלה והקטנה של הטקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים, גופן קריא ועצירת אנימציות</li>
+      <li>טקסט חלופי לתמונות, מבנה כותרות ברור וקישור לדילוג לתוכן</li>
+      <li>אפשרות לנווט במקלדת, עם סימון בולט של האלמנט הפעיל</li>
+      <li>התאמה למסכים שונים, כולל טלפונים</li>
+    </ul>
+    <h3>מגבלות</h3>
+    <p>למרות המאמצים, ייתכן שחלקים באתר עדיין אינם נגישים במלואם. אם נתקלתם בקושי, נשמח שתפנו אלינו ונטפל בכך בהקדם.</p>
+    <h3>פניות בנושא נגישות</h3>
+    <p>בטלפון או בוואטסאפ: 054-8219400</p>
+    <p>תאריך עדכון ההצהרה: 14.12.2026</p>
+  </div>
+</dialog>
 <div class="toast" id="toast" role="status"><span id="tn"></span><button id="tc" type="button">העתקה</button></div>
 <div class="sticky"><a id="wa2" href="#contact"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.5c.3 2.8 2.9 5.6 5.9 6.3l1.2-1.3-2-1-.9.8c-.9-.4-1.8-1.3-2.2-2.2l.8-.9-1-2z"/></svg>וואטסאפ</a><a id="tel" href="#contact"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>התקשרו</a></div>
 
@@ -410,7 +497,8 @@ const hd = $('#hd');
 addEventListener('scroll', () => hd.classList.toggle('solid', scrollY > 60), {passive:true});
 hd.classList.toggle('solid', scrollY > 60);
 
-$('#burger').onclick = () => $('#nav').classList.toggle('open');
+$('#burger').setAttribute('aria-expanded', 'false');
+$('#burger').onclick = () => { const o = $('#nav').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', String(o)); };
 document.querySelectorAll('#nav a').forEach(a => a.onclick = () => $('#nav').classList.remove('open'));
 
 const io = new IntersectionObserver(es => es.forEach(e => {
@@ -470,6 +558,52 @@ if (PHONE_INTL) {
   document.querySelectorAll('#f input').forEach(i => i.addEventListener('input', upd));
   upd();
 }
+
+/* accessibility menu */
+(function () {
+  const R = document.documentElement, KEY = 'nd-a11y';
+  const flags = {contrast:'a11y-contrast', gray:'a11y-gray', links:'a11y-links', font:'a11y-font', noanim:'a11y-noanim'};
+  let st = {fs:0, contrast:0, gray:0, links:0, font:0, noanim:0};
+  try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const panel = $('#ap'), btn = $('#ab');
+  function apply() {
+    for (const k in flags) R.classList.toggle(flags[k], !!st[k]);
+    R.dataset.fs = st.fs;
+    document.querySelectorAll('[data-a11y]').forEach(b => {
+      const k = b.dataset.a11y;
+      if (k in flags) b.setAttribute('aria-pressed', st[k] ? 'true' : 'false');
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  document.querySelectorAll('[data-a11y]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.a11y;
+    if (k === 'fs-up') st.fs = Math.min(3, st.fs + 1);
+    else if (k === 'fs-down') st.fs = Math.max(0, st.fs - 1);
+    else if (k === 'reset') st = {fs:0, contrast:0, gray:0, links:0, font:0, noanim:0};
+    else st[k] = st[k] ? 0 : 1;
+    apply();
+  }));
+  function setOpen(o) {
+    panel.classList.toggle('open', o);
+    btn.setAttribute('aria-expanded', String(o));
+    if (o) panel.querySelector('button').focus(); else btn.focus();
+  }
+  btn.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+  $('#ac').addEventListener('click', () => setOpen(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) setOpen(false); });
+  document.addEventListener('click', e => {
+    if (panel.classList.contains('open') && !panel.contains(e.target) && !btn.contains(e.target)) { panel.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  });
+  /* הצהרת נגישות */
+  const dlg = $('#st');
+  document.querySelectorAll('.st-open').forEach(b => b.addEventListener('click', () => {
+    panel.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }));
+  dlg.querySelector('.st-x').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
+  dlg.addEventListener('click', e => { if (e.target === dlg && dlg.close) dlg.close(); });
+  apply();
+})();
 </script>
 </body>
 </html>
